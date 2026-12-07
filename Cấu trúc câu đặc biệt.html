@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cấu trúc câu đặc biệt</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9f7;--ink:#0f4d40;--g1:#0d5c4a;--g2:#8cc41f;--mut:#a9b5ae;--ln:#e6ece8;--tl:#1aa58a;--card:#fff;--ok:#14935a;--okb:#e2f6ea;--no:#d8384a;--nob:#fde9ec;--pl:#e9f4ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree","Segoe UI",Arial,sans-serif;line-height:1.55;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:44px 44px}
+main{max-width:840px;margin:0 auto;padding:0 20px 80px;position:relative}
+.tag{position:absolute;left:20px;top:18px;font-weight:700;font-size:14px;line-height:1.2}.tag span{display:block;font-weight:300;color:var(--mut)}
+.dots{position:absolute;width:var(--w);height:var(--h);background-image:radial-gradient(circle,var(--tl) 1.6px,transparent 2px);background-size:30px 30px;opacity:.8}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding-top:60px}
+h1,h2{font-weight:600;letter-spacing:-.045em;line-height:1.02;margin:0 0 18px}
+h1{font-size:clamp(46px,11vw,92px)}h2{font-size:clamp(32px,7vw,54px)}
+.gr{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.gr i{font-weight:400}
+.sub{color:var(--mut);font-size:clamp(16px,3.6vw,21px);margin:6px 0}
+.br{font-weight:700;font-size:clamp(20px,4.6vw,30px);letter-spacing:-.02em;margin:18px 0 0}
+.btn{display:inline-block;background:var(--g1);color:#fff;padding:14px 28px;border-radius:99px;font-weight:700;text-decoration:none;margin-top:22px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--tl)}
+section{padding:70px 0 10px;position:relative}
+.rv{opacity:0;transform:translateY(24px);filter:blur(4px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none;filter:none}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cd{background:var(--card);border:1.5px solid var(--ln);border-radius:20px;padding:22px;margin:14px 0}
+.cd h3{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.vi{color:#6b7c74;font-weight:400;margin:0 0 10px}
+.fm{background:var(--pl);border-left:4px solid var(--tl);border-radius:10px;padding:11px 15px;margin:8px 0;font-weight:700;overflow-x:auto}
+.fm em{font-style:normal;color:var(--tl)}
+.eg{margin:8px 0 0;color:#5d6d65;font-size:15px}.eg b{color:var(--ink)}
+.tip{background:var(--g1);color:#fff;border-radius:20px;padding:22px}.tip li{margin:8px 0}.tip em{font-style:normal;color:#c5ee6b;font-weight:700}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border:1.5px solid var(--ln);border-radius:99px;padding:10px 18px;display:flex;gap:14px;align-items:center;margin:16px 0;font-weight:700;font-size:14px}
+.pg{flex:1;height:8px;background:var(--ln);border-radius:9px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .5s}
+.q{background:var(--card);border:1.5px solid var(--ln);border-radius:20px;padding:22px;margin:16px 0}
+.q .no{color:var(--tl);font-weight:800;font-size:14px}
+.q p.s{font-size:clamp(18px,4.2vw,22px);font-weight:700;letter-spacing:-.02em;margin:6px 0 14px}
+.q u{text-decoration:none;border-bottom:3px solid var(--g2);padding:0 14px}
+.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.o button{font:inherit;font-weight:600;font-size:15px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;transition:.2s}
+.o button b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--pl);font-size:13px}
+.o button:hover:not(:disabled){border-color:var(--tl);transform:translateY(-2px)}.o button:disabled{cursor:default}
+.o button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.o button.no{background:var(--nob);border-color:var(--no);color:var(--no);animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.a{display:none;margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--pl);font-size:15px}
+.a.show{display:block;animation:rise .5s both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.res{display:none;text-align:center;padding:34px 20px}.res.show{display:block;animation:rise .6s both}
+.res .big{font-size:clamp(56px,15vw,110px);font-weight:700;letter-spacing:-.05em}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="tag">Chuyên đề ngữ pháp<span>Cheatsheet cấu trúc đặc biệt</span></div>
+
+<div class="hero">
+<div class="dots" style="--w:100px;--h:44px;left:6%;top:16%"></div>
+<div class="dots" style="--w:130px;--h:90px;right:2%;bottom:14%"></div>
+<h1 class="gr">Các cấu trúc<br>câu <i>đặc biệt</i></h1>
+<p class="sub">Đảo ngữ, ước muốn, liệt kê, nhấn mạnh…</p>
+<p class="sub">nghe có vẻ phức tạp, nhưng</p>
+<p class="br">Cùng phân tích từng bước nhé…</p>
+<a class="btn" href="#quiz">Vào làm 40 câu trắc nghiệm</a>
+</div>
+
+<section class="rv">
+<h2 class="gr">1. Đảo ngữ với <i>Only</i></h2>
+<p class="sub">Cụm bắt đầu bằng Only đứng đầu câu thì mệnh đề chính phía sau phải đảo ngữ: đưa trợ động từ / to be lên trước chủ ngữ.</p>
+<div class="cd"><h3>Only after + N / V-ing / Clause</h3><p class="vi">Chỉ sau khi làm xong việc A thì mới làm việc B.</p>
+<div class="fm">Only after + S + V1 (QK đơn / QKHT), <em>Aux + S + V2</em></div>
+<p class="eg">Only after he had finished his homework <b>did he go</b> out to play. (Chỉ sau khi làm xong bài tập anh ấy mới đi chơi.)</p></div>
+<div class="cd"><h3>Các cấu trúc Only khác</h3>
+<div class="fm">Only by + V-ing + <em>Aux + S + V</em> : chỉ bằng cách làm gì…</div>
+<div class="fm">Only when + Clause + <em>Aux + S + V</em> : chỉ khi nào…</div>
+<div class="fm">Only then + <em>Aux + S + V</em> : chỉ đến lúc đó thì…</div>
+<div class="fm">Only + cụm chỉ nơi chốn + <em>Aux + S + V</em> : Only in this town can you find…</div></div>
+</section>
+
+<section class="rv">
+<h2 class="gr">2. Ước muốn <i>If only / Wish</i></h2>
+<p class="sub">If only đồng nghĩa với S + wish, diễn tả ước muốn trái với thực tế. Mệnh đề sau If only luôn lùi thì.</p>
+<div class="cd"><h3>Ước cho hiện tại / tương lai</h3><p class="vi">Giá mà / Ước gì bây giờ…</p>
+<div class="fm">If only + S + <em>V-ed / were</em></div><div class="fm">If only + S + <em>would + V</em> (mong ai đó thay đổi, mong việc xảy ra)</div>
+<p class="eg">If only I <b>were</b> on a beach right now. (Giá mà lúc này tôi đang ở bãi biển.)</p></div>
+<div class="cd"><h3>Ước cho quá khứ (tiếc nuối)</h3><p class="vi">Giá mà trước đây tôi đã / đã không làm việc đó…</p>
+<div class="fm">If only + S + <em>had + P2</em></div>
+<p class="eg">If only I <b>had studied</b> harder for the exam. (Giá mà tôi đã học chăm chỉ hơn cho kỳ thi.)</p></div>
+</section>
+
+<section class="rv">
+<h2 class="gr">3. <i>Such as</i> và <i>For example</i></h2>
+<div class="cd"><h3>Such as (ví dụ như / như là)</h3>
+<div class="fm">Noun + <em>such as</em> + N1, N2, N3…</div>
+<p class="vi">Liệt kê danh từ minh họa cụ thể. Không đứng đầu câu độc lập, không có dấu phẩy ngay sau “such as”.</p>
+<p class="eg">I like tropical fruits <b>such as</b> mangoes, pineapples, and papayas.</p></div>
+<div class="cd"><h3>For example / For instance (ví dụ là)</h3>
+<div class="fm"><em>For example,</em> + mệnh đề</div>
+<p class="eg">Fast food is unhealthy. <b>For example,</b> it contains high levels of fat.</p></div>
+</section>
+
+<section class="rv">
+<h2 class="gr">4. Nhấn mạnh <i>và đảo ngữ khác</i></h2>
+<div class="cd"><h3>Such… that / So… that (quá… đến mức mà)</h3>
+<div class="fm">S + V + <em>SO</em> + Adj/Adv + THAT + Clause</div>
+<div class="fm">S + V + <em>SUCH</em> + (a/an) + Adj + N + THAT + Clause</div>
+<div class="fm">Đảo ngữ: <em>SUCH + BE + N</em> + THAT + Clause</div>
+<div class="fm">Đảo ngữ: <em>SO + Adj/Adv + Aux + S + V</em> + THAT + Clause</div>
+<p class="eg">Such <b>was</b> the violence of the storm that many trees were uprooted. / So fast <b>did he run</b> that nobody could catch up with him.</p></div>
+<div class="cd"><h3>Vừa mới… thì đã… (No sooner / Hardly)</h3>
+<div class="fm">NO SOONER + <em>had + S + P2</em> + THAN + S + V (QK đơn)</div>
+<div class="fm">HARDLY / SCARCELY + <em>had + S + P2</em> + WHEN + S + V (QK đơn)</div></div>
+<div class="cd"><h3>Not only… but also (không những… mà còn…)</h3>
+<div class="fm">NOT ONLY + <em>Aux + S + V</em> + BUT ALSO + S + V</div>
+<p class="eg">Not only <b>did he clean</b> the house, but he also cooked a delicious dinner.</p></div>
+</section>
+
+<section class="rv">
+<div class="tip"><h3 style="margin:0 0 6px;font-size:22px">Mẹo làm nhanh đi thi</h3><ul style="padding-left:20px;margin:0">
+<li>Thấy <em>Only (after/when/by), No sooner, Hardly, Not only</em> ở đầu câu: chọn ngay đáp án có <em>ĐẢO NGỮ</em> (trợ động từ đứng trước chủ ngữ).</li>
+<li>Thấy <em>If only</em>: xem mốc thời gian. Hiện tại chọn V-ed / were, quá khứ chọn had + P2.</li>
+<li>Thấy liệt kê danh từ cụ thể ngay phía sau: chọn <em>such as</em>.</li>
+<li>No sooner đi với <em>than</em>; Hardly / Scarcely đi với <em>when</em>.</li></ul></div>
+</section>
+
+<section id="quiz">
+<h2 class="gr">40 câu <i>trắc nghiệm</i></h2>
+<p class="sub">Chọn đáp án A, B, C hoặc D. Chọn xong sẽ hiện ngay đáp án đúng và giải thích.</p>
+<div class="bar"><span id="sc">Đúng 0</span><div class="pg"><i id="pb"></i></div><span id="cn">0/40</span></div>
+<div id="list"></div>
+<div class="res cd" id="res"><div class="big gr" id="fin"></div><p class="sub" id="msg"></p><button class="btn" id="again">Làm lại từ đầu</button></div>
+</section>
+</main>
+<script>
+var R=`Only after the teacher explained the lesson again ____ it clearly.|did the students understand|the students understood|had the students understood|understand the students|A|Only after + mệnh đề QK đơn → đảo ngữ: did + S + V (did the students understand).
+If only I ____ enough money to buy that new laptop right now.|have|had|have had|will have|B|If only + S + V-ed: ước điều trái với hiện tại (right now).
+She speaks several foreign languages, ____ French, Spanish, and German.|such as|for example|like as|as such|A|Liệt kê các danh từ minh họa ngay sau mệnh đề dùng “such as”.
+No sooner ____ home than it started to rain heavily.|I had arrived|had I arrived|did I arrive|arrived I|B|No sooner + had + S + P2 + than (đảo ngữ QKHT).
+It was ____ a difficult test that very few students passed.|so|such|too|very|B|such + a/an + Adj + N + that.
+If only we ____ the train yesterday, we wouldn’t have been late for the meeting.|didn’t miss|hadn’t missed|haven’t missed|don’t miss|B|If only + had P2: ước quá khứ (yesterday).
+Only by working hard every day ____ your goals in life.|you can achieve|achieve you|can you achieve|you achieve|C|Only by + V-ing → đảo ngữ với modal: can you achieve.
+Not only ____ smart, but she is also exceptionally hardworking.|she is|is she|does she|she does|B|Not only đứng đầu câu → đảo to be: is she smart.
+Hardly ____ asleep when the telephone rang loudly.|I had fallen|had I fallen|did I fall|I fell|B|Hardly + had + S + P2 + when.
+Many countries in Asia, ____ Vietnam and Thailand, rely on agriculture.|such as|for example|as like|example for|A|Liệt kê tên quốc gia minh họa dùng such as.
+If only the weather ____ better today; we could go for a picnic.|is|were|has been|will be|B|If only + were: ước cho hiện tại (today).
+Only when I checked my pocket ____ that I had lost my wallet.|did I realize|I realized|had I realized|I did realize|A|Only when + mệnh đề → đảo ngữ QK đơn: did I realize.
+The food was ____ delicious that everyone asked for a second helping.|such|so|too|extremely|B|so + Adj + that (không có danh từ đi kèm).
+Scarcely had the concert started ____ the lights went out suddenly.|than|when|that|after|B|Scarcely / Hardly + had + S + P2 + when.
+You should eat more foods containing fiber, ____ green vegetables and whole grains.|such as|as such|example|instance|A|Liệt kê các loại thực phẩm dùng such as.
+If only I ____ what he said to me last night! I am so regretful now.|believed|had believed|believe|would believe|B|Tiếc nuối chuyện tối qua → had + P2 (had believed).
+Only after the doctor arrived ____.|the patient was saved|was the patient saved|saved the patient|had the patient saved|B|Only after… → đảo ngữ: was the patient saved.
+It was ____ beautiful weather that we spent the whole day outdoors.|so|such|very|too|B|weather là danh từ không đếm được → such + Adj + N + that.
+No sooner had the plane landed ____ the passengers unbuckled their seatbelts.|when|than|then|that|B|Cặp từ No sooner đi với than.
+If only you ____ interrupt me while I am speaking!|wouldn’t|didn’t|won’t|haven’t|A|If only + would: mong ai đó thay đổi hành vi gây khó chịu.
+Tech giants ____ Apple and Google invest heavily in research and development.|such as|for instance|like as|as so|A|Liệt kê công ty làm ví dụ: such as Apple and Google.
+Only by practicing every day ____ a fluent English speaker.|can you become|you can become|become you|do you become to|A|Only by V-ing → đảo ngữ: can you become.
+Such ____ the violence of the storm that many trees were uprooted.|is|was|were|had|B|Such + be + N + that (đảo ngữ); chuyện quá khứ nên dùng was.
+Not only ____ the house, but he also cooked a delicious dinner.|did he clean|he cleaned|had he cleaned|cleaned he|A|Not only + đảo ngữ QK đơn: did he clean.
+If only I ____ how to swim when I fell into the lake yesterday.|knew|had known|have known|know|B|Ước về việc xảy ra hôm qua (quá khứ) → had known.
+Only after all the guests had left ____ washing the dishes.|did she start|she started|had she started|started she|A|Only after… → đảo ngữ QK đơn: did she start.
+He has a lot of hobbies, ____ collecting stamps, playing chess, and photography.|such as|for example|as such|example|A|Liệt kê sở thích dùng such as.
+Hardly had I stepped out of the office ____ it began to snow heavily.|than|when|as|after|B|Hardly had S P2 đi với when.
+So fast ____ that nobody could catch up with him.|did he run|he ran|ran he|he did run|A|So + Adj/Adv đứng đầu câu → đảo ngữ: did he run.
+If only the train ____ on time; we are going to miss our connecting flight!|arrives|would arrive|arrived|had arrived|B|Mong muốn sự việc xảy ra → would + V.
+Only when the police showed the evidence ____ his crime.|did he confess|he confessed|had he confessed|confessed he|A|Only when + mệnh đề → đảo ngữ QK đơn: did he confess.
+Renewable energy sources ____ solar and wind power are environmentally friendly.|such as|for example|instance|as like|A|Liệt kê nguồn năng lượng dùng such as.
+No sooner ____ the announcement than the crowd erupted in cheers.|had he made|did he make|he had made|made he|A|No sooner + had + S + P2 + than: had he made.
+If only I ____ that mistake during the interview yesterday!|didn’t make|hadn’t made|haven’t made|don’t make|B|Tiếc nuối cuộc phỏng vấn hôm qua → hadn’t made.
+She was ____ intelligent a girl that she solved the complex puzzle in minutes.|such|so|too|very|B|Cấu trúc đặc biệt: so + Adj + a/an + N + that.
+Only in this town ____ such peace and quietness.|can you find|you can find|find you|you find|A|Only + cụm trạng ngữ chỉ nơi chốn đầu câu → đảo ngữ: can you find.
+Not only ____ late, but he also forgot his textbook.|was he|he was|did he be|had he been|A|Not only + đảo to be: was he late.
+Major European cities, ____ Paris, Rome, and Berlin, are rich in history.|such as|for example|as such|like is|A|Liệt kê thành phố dùng such as.
+Scarcely had I closed my eyes ____ the alarm clock went off.|when|than|after|while|A|Scarcely had S P2 đi với when.
+If only I ____ my keys! Now I am locked outside my apartment.|haven’t lost|hadn’t lost|didn’t lose|don’t lose|B|Tiếc nuối việc vừa mất chìa khóa → ước quá khứ: hadn’t lost.`.split("\n").map(function(l){return l.split("|")});
+var AC=null,done=0,right=0,L=document.getElementById("list");
+function snd(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;(ok?[660,880]:[220,150]).forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type=ok?"sine":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(ok?.22:.12,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.2);o.connect(g);g.connect(AC.destination);o.start(t+i*.12);o.stop(t+i*.12+.22)})}catch(e){}}
+function build(){
+ L.innerHTML="";done=0;right=0;upd();document.getElementById("res").classList.remove("show");
+ R.forEach(function(d,i){
+  var c="ABCD".indexOf(d[5]),q=document.createElement("div");q.className="q";
+  q.innerHTML='<span class="no">Câu '+(i+1)+'</span><p class="s">'+d[0].replace("____","<u></u>")+'</p><div class="o">'+[1,2,3,4].map(function(k){return'<button data-k="'+(k-1)+'"><b>'+"ABCD"[k-1]+'</b>'+d[k]+'</button>'}).join("")+'</div><div class="a"></div>';
+  q.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+   var k=+b.dataset.k,ok=k==c;
+   q.querySelectorAll("button").forEach(function(x){x.disabled=true;if(+x.dataset.k==c)x.classList.add("ok")});
+   if(!ok)b.classList.add("no");
+   var A=q.querySelector(".a");A.innerHTML='<b>'+(ok?"✓ Chính xác!":"✗ Chưa đúng.")+' Đáp án: '+d[5]+'. '+d[c+1]+'</b><br>'+d[6];A.classList.add("show");
+   snd(ok);done++;if(ok)right++;upd();
+  }});
+  L.appendChild(q);
+ });
+}
+function upd(){
+ document.getElementById("sc").textContent="Đúng "+right;
+ document.getElementById("cn").textContent=done+"/40";
+ document.getElementById("pb").style.width=done/40*100+"%";
+ if(done==40){var r=document.getElementById("res");document.getElementById("fin").textContent=right+"/40";
+  document.getElementById("msg").textContent=right>=36?"Xuất sắc! Bạn nắm rất chắc các cấu trúc này.":right>=28?"Rất tốt! Xem lại vài câu sai để lên điểm tối đa.":right>=20?"Khá ổn. Ôn lại phần đảo ngữ và If only nhé.":"Đọc lại phần lý thuyết rồi thử lại, bạn sẽ tiến bộ nhanh.";
+  r.classList.add("show");setTimeout(function(){r.scrollIntoView({behavior:"smooth",block:"center"})},500)}
+}
+document.getElementById("again").onclick=function(){build();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})};
+build();
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}})},{threshold:.08});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+</script>
+</body>
+</html>
